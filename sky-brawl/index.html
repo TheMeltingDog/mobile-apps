@@ -122,6 +122,27 @@ button{border:0;background:none;color:inherit;padding:0;cursor:pointer;touch-act
 .bonus #en{visibility:hidden}.bonus #hand .e{display:none}.bonus #hand:after{content:"Throw as fast as you can!";position:absolute;left:0;right:0;bottom:calc(var(--bt) + 7px);text-align:center;font:400 25px "Lilita One";color:#fff;-webkit-text-stroke:5px var(--k);paint-order:stroke fill;animation:br .7s infinite}
 .sts{display:flex;justify-content:center;gap:4px}.sts img{width:78px;height:78px;object-fit:contain}.sts img:nth-child(2){margin-top:-16px;width:92px;height:92px}.sts .no{filter:grayscale(1) brightness(.5)}.xpb{display:flex;align-items:center;gap:8px;background:linear-gradient(#b27bff 50%,#9152f5 50%);border:3px solid var(--k);border-radius:15px;box-shadow:0 4px 0 var(--k);padding:2px 16px 3px 8px;font:400 20px "Lilita One";color:#fff;-webkit-text-stroke:4px var(--k);paint-order:stroke fill}.xpb img{width:36px;height:34px;object-fit:contain}
 @media(max-height:700px){#side{top:calc(var(--t) + 154px);gap:6px}#side button{min-height:40px}}
+
+:root{--dr:1}
+.in{animation:tin .36s cubic-bezier(.16,1.1,.3,1)}@keyframes tin{from{transform:translateX(calc(var(--dr)*46%));opacity:.2}}
+.bgn{position:absolute;z-index:6;left:50%;top:40%;font-size:150px;line-height:1;pointer-events:none;color:#ffd23a;-webkit-text-stroke-width:16px!important}
+.cnf{position:absolute;z-index:9;top:0;border-radius:3px;pointer-events:none}
+/* win screen: turning rays and a ribbon behind the word */
+.wr{position:absolute;left:50%;top:calc(var(--t) + 8% + 48px);width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(rgba(255,236,140,.55) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 62%);mask:radial-gradient(circle,#000 12%,transparent 62%);animation:spn 16s linear infinite,fdi .6s}
+#res h1{z-index:1;padding:10px 0 18px}#res h1:before{content:"";position:absolute;z-index:-1;left:-12px;right:-12px;top:22%;bottom:4%;background:linear-gradient(#ff6a6a 0 50%,#e8354a 50%);border:solid var(--k);border-width:3px 0;box-shadow:0 7px 0 var(--k),inset 0 4px 0 rgba(255,255,255,.35);transform:rotate(-2.5deg);animation:rbn .5s .12s both cubic-bezier(.2,1.3,.4,1)}#res h1:not(.yl):before{background:linear-gradient(#8a93c4 0 50%,#6a73a8 50%)}@keyframes rbn{from{transform:rotate(-2.5deg) scaleX(0)}}
+/* hand and energy */
+#en.full .bar{animation:efl .5s infinite alternate}#en.full img{animation:br .5s infinite}@keyframes efl{from{box-shadow:0 0 0 0 #fff}to{box-shadow:0 0 0 4px #fff}}
+#hand .card:not(.poor){animation:rdyc .32s cubic-bezier(.2,1.8,.4,1)}@keyframes rdyc{0%{filter:brightness(1.9)}40%{scale:1.1}}
+#hand .card.sel img:first-child{animation:bob .45s infinite alternate ease-in-out}
+/* versus: hot seam between the two halves */
+#vs:after{content:"";position:absolute;left:-20%;right:-20%;top:50%;height:16px;margin-top:-8px;background:#fff;border:solid #ffd23a;border-width:5px 0;transform:rotate(-9deg);box-shadow:0 0 0 4px var(--k);animation:sem .38s .3s both cubic-bezier(.1,.9,.3,1)}@keyframes sem{from{transform:rotate(-9deg) scaleX(0)}}#vs .x{z-index:2}#vs .twt{z-index:3}
+.pkc{animation-duration:.3s}.pkc:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat;background-size:260% 100%;animation:sheen 2.4s .3s infinite;z-index:1;pointer-events:none}.pkc span img{filter:drop-shadow(0 5px 0 rgba(29,20,71,.25))}
+#ban{top:38.5%;padding:7px 10px 9px}#ban b{font-size:38px}#ban span{font-size:15px;margin-top:3px}#hand .card.poor{filter:saturate(.35) brightness(.78)}
+#perk{animation:fdi .16s}#perk h2{font-size:40px;color:#ffd23a}
+.pl .bar i{transition:width .22s cubic-bezier(.2,.9,.3,1)}
+#nav .on:before{content:"";position:absolute;left:50%;top:2px;width:74px;height:74px;margin-left:-37px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.75),transparent 66%)}
+.item>img,#free img{filter:drop-shadow(0 4px 0 rgba(29,20,71,.18))}
+.ttl h2:after{content:"";display:block;height:6px;width:56px;margin-top:2px;border-radius:3px;background:#ffd23a;border:2px solid var(--k)}
 </style></head><body><div id="app">
 <canvas id="gl"></canvas><canvas id="fx"></canvas>
 <section class="scr" id="home" hidden><div id="rank"></div><button id="pk"></button><div id="side"></div><div id="dock"><div id="cyc"></div><button id="mis"></button><div class="deck" id="hd"></div><button class="btn" id="go">Battle</button></div></section>
@@ -140,6 +161,6 @@ button{border:0;background:none;color:inherit;padding:0;cursor:pointer;touch-act
 <section class="scr" id="pass" hidden><div class="pat"></div><div class="body" id="pb"></div></section><section class="scr" id="newsk" hidden></section><div id="got" hidden></div><section class="scr" id="climb" hidden></section><section class="scr" id="promo" hidden></section><div id="perk" hidden></div><div id="ban" hidden></div><div id="wipe" hidden></div><div id="toast" class="o f"></div>
 <div id="load"><div class="art"></div><h1 class="o">Sky<br><span class="yl">Brawl</span></h1><div class="lb"><p class="o f" id="lt">Loading</p><div class="bar"><i id="lb" style="width:4%"></i></div></div></div>
 </div>
-<script>const AV="63cecb4f"</script><script src="three.min.js"></script><script src="mesh.js"></script><script src="skins.js"></script><script src="anim.js"></script><script src="vfx.js"></script><script src="game.js"></script>
+<script>const AV="b708ce44"</script><script src="three.min.js"></script><script src="mesh.js"></script><script src="skins.js"></script><script src="anim.js"></script><script src="vfx.js"></script><script src="game.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
