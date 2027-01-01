@@ -2,3 +2,4 @@ Sound effects: recordings from Kenney (kenney.nl), OpenGameArt and Freesound con
 Fonts: Lilita One and Nunito, SIL Open Font License.
 3D engine: three.js, MIT licence.
 Models, textures and game: original.
+Music: original, played with instrument samples from the FluidR3 GM soundfont (Frank Wen), via midi-js-soundfonts.

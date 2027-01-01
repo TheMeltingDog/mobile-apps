@@ -1,1 +1,1 @@
-{"name": "Sky Brawl", "short_name": "Sky Brawl", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#2aa5ee", "theme_color": "#2aa5ee", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Sky Brawl", "short_name": "Sky Brawl", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#141c55", "theme_color": "#141c55", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
