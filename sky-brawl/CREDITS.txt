@@ -1,0 +1,4 @@
+Sound effects: recordings from Kenney (kenney.nl), OpenGameArt and Freesound contributors, all CC0 (public domain), via the game-sound-effects package.
+Fonts: Lilita One and Nunito, SIL Open Font License.
+3D engine: three.js, MIT licence.
+Models, textures and game: original.
