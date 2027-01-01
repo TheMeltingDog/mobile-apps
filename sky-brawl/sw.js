@@ -1,4 +1,4 @@
-const C='skybrawl-bdfc4ae9',A='skyassets-8e4ef219';
+const C='skybrawl-16e6fbeb',A='skyassets-8e4ef219';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./", "manifest.json", "game.js", "mesh.js", "three.min.js", "lilita.woff2", "nunito.woff2", "icon.png"].map(u=>new Request(u,{cache:'no-cache'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^sky(brawl|assets)-/.test(x)&&x!=C&&x!=A).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!='GET')return;const u=q.url;
