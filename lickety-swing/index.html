@@ -71,9 +71,16 @@ let sv={bugs:0,best:0,own:[0],cur:0,runs:0,mute:false};
 const save=()=>{try{localStorage.setItem('lickety',JSON.stringify(sv))}catch(e){}};
 
 /* sound */
-let ac,ng;const au=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch(e){}};
-const tone=(f,f2,d,v=.14,ty='triangle',w=0)=>{if(!ac||sv.mute)return;const t=ac.currentTime+w,o=ac.createOscillator(),a=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)};
-const noise=(d,v,f)=>{if(!ac||sv.mute)return;if(!ng){ng=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const b=ng.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const s=ac.createBufferSource(),q=ac.createBiquadFilter(),a=ac.createGain(),t=ac.currentTime;s.buffer=ng;q.type='lowpass';q.frequency.setValueAtTime(f,t);q.frequency.exponentialRampToValueAtTime(150,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(q).connect(a).connect(ac.destination);s.start(t);s.stop(t+d)};
+let ac,ng,out,tries=0;
+const mk=()=>{try{ac?.close?.()?.catch?.(()=>{})}catch(e){}ng=null;ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();out=ac.createGain();out.gain.value=2.6;out.connect(c).connect(ac.destination)};
+// iPhone: 'playback' is heard even with the silent switch on; 'ambient' leaves other audio alone while muted
+const ses=()=>{try{if(navigator.audioSession)navigator.audioSession.type=sv.mute?'ambient':'playback'}catch(e){}};
+const au=()=>{if(sv.mute)return;try{ses();if(!ac||ac.state=='closed')mk();else if(ac.state!='running'&&tries>1){tries=0;mk()}
+ if(ac.state!='running'){tries++;ac.resume()?.then?.(()=>{tries=0},()=>{});const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start()}else tries=0}catch(e){}};
+// iOS only lets sound start when a finger lifts, not when it lands
+for(const e of['touchend','pointerup','click','keydown'])addEventListener(e,au,{capture:true,passive:true});
+const tone=(f,f2,d,v=.14,ty='triangle',w=0)=>{if(!ac||sv.mute)return;const t=ac.currentTime+w,o=ac.createOscillator(),a=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(out);o.start(t);o.stop(t+d)};
+const noise=(d,v,f)=>{if(!ac||sv.mute)return;if(!ng){ng=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const b=ng.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const s=ac.createBufferSource(),q=ac.createBiquadFilter(),a=ac.createGain(),t=ac.currentTime;s.buffer=ng;q.type='lowpass';q.frequency.setValueAtTime(f,t);q.frequency.exponentialRampToValueAtTime(150,t+d);a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(q).connect(a).connect(out);s.start(t);s.stop(t+d)};
 const PEN=[0,2,4,7,9,12,14,16,19,21,24],note=(i,v)=>{const f=440*2**(PEN[cl(i,0,10)]/12);tone(f,f*1.01,.16,v)};
 
 /* scenery */
@@ -147,7 +154,7 @@ function gen(){while(gx<f.x+W+900){const d=cl(gi/55,0,1),gap=R(265,310)+d*70;gx+
 const puff=(x,y,n,c,v,o={})=>{for(let i=0;i<n;i++){const a=R(0,T),q=R(.3,1)*v;pt.push({x,y,vx:Math.cos(a)*q+(o.vx||0),vy:Math.sin(a)*q+(o.vy||0),l:R(.35,.8),m:.8,r:R(3,o.r||8),c,g:o.g??500})}if(pt.length>160)pt.splice(0,pt.length-160)};
 const say=(s,x,y,b)=>tx.push({s,x,y,l:.9,b});
 function aim(){let b=null,bs=1e9;for(const a of an){const dx=a.x-f.x,d=Math.hypot(dx,a.y-f.y);if(d>520||a.x>cam+W-6||a.x<cam)continue;const s=Math.abs(dx-150)+(dx<-30?400:0)+(a==f.la?260:0);if(s<bs){bs=s;b=a}}return b}
-function down(){au();if(paused){paused=false;$('tip').hidden=true;last=0;return}held=true;if(st!='play'||stun>0||f.an)return;
+function down(){if(ac&&ac.state!='running')au();if(paused){paused=false;$('tip').hidden=true;last=0;return}held=true;if(st!='play'||stun>0||f.an)return;
  if(tut==1&&!fz)return;const a=aim();if(!a)return;f.an=a;f.L=Math.hypot(a.x-f.x,a.y-f.y);f.tl=0;a.w=1;tone(300,900,.1,.13,'square');
  if(tut==1){fz=false;tut=2;$('tip').hidden=true}}
 function up(){held=false;if(tut==2&&f&&f.an&&!fz){return}drop()}
@@ -192,7 +199,7 @@ $('prev').onclick=()=>mv(-1);$('next').onclick=()=>mv(1);$('play').onclick=()=>{
 $('hatch').onclick=()=>{au();const w={Common:6,Rare:3,Legendary:1},c=FROGS.map((k,i)=>i).filter(i=>!sv.own.includes(i));if(sv.bugs<COST||!c.length)return;
  let q=Math.random()*c.reduce((s,i)=>s+w[FROGS[i].r],0),p=c[0];for(const i of c){p=i;if((q-=w[FROGS[i].r])<0)break}
  sv.bugs-=COST;sv.own.push(p);sv.cur=p;save();st='hatch';hat0=0;hk=0;show('')};
-const ml=()=>$('mute').textContent=sv.mute?'Sound off':'Sound on';$('mute').onclick=()=>{sv.mute=!sv.mute;ml();save();au()};
+const ml=()=>$('mute').textContent=sv.mute?'Sound off':'Sound on';$('mute').onclick=()=>{sv.mute=!sv.mute;ml();save();ses();if(sv.mute)ac?.suspend?.();else{au();note(4,.14);setTimeout(()=>note(7,.14),110)}};
 
 /* draw */
 function layer(p,par,fill){const o=-(((cam*par)%TW)+TW)%TW;g.fillStyle=fill;for(let x=o;x<W;x+=TW){g.save();g.translate(x,0);g.fill(p);g.restore()}}
