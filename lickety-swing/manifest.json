@@ -1,0 +1,1 @@
+{"name": "Lickety swing", "short_name": "Lickety", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#f9a070", "theme_color": "#f0566b", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
