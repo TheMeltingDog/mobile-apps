@@ -54,7 +54,33 @@ function brace(k){A_('ll',-.75*k);A_('lr',-.75*k);A_('sl',.9*k);A_('sr',.9*k);A_
 function landP(q,heavy){const k=K(q,[0,1],[.16,1.15,'o'],[.5,.5],[.72,-.14],[1,0]);A_('b',.2*k);A_('c',.55*k);A_('h',-.35*k);A_('ll',-.95*k);A_('lr',-.95*k);A_('bl',.5*k);A_('br',.5*k);A_('sl',1.35*k);A_('sr',1.35*k);A_('al',.35*k,0,-.9*k);A_('ar',heavy?-1*k:.35*k,0,.9*k);A_('fl',-.4*k);A_('fr',-.4*k);O[rY]-=.2*k;O[rS]+=.1*k;A_('wl',0,0,-.9*k);A_('wr',0,0,.9*k)}
 function flinch(k,dir){A_('c',-.5*k,dir*.35*k);A_('h',-.4*k,dir*.3*k,dir*.2*k);A_('al',-.5*k,0,-.6*k);A_('ar',-.5*k,0,.6*k);A_('fl',-.7*k);A_('fr',-.7*k);O[rZ]-=.14*k}
 function dieP(q,t,ph){const f=K(q,[0,0],[.34,-1.35,'i'],[.46,-1.12,'o'],[.56,-1.5,'i'],[1,-1.5]);O[rA]+=f;O[rY]+=K(q,[0,0],[.16,.75,'o'],[.34,.22,'i'],[.44,.4,'o'],[.56,.22,'i'],[1,.22]);O[rZ]-=K(q,[0,0],[.5,1.1,'o']);O[rB]+=K(q,[0,0],[.34,ph%2>1?.7:-.7]);const w=sn(t*26)*K(q,[0,1],[.6,.15],[.8,0]);A_('al',-.3,0,-1.7+w*.4);A_('ar',-.3,0,1.7+w*.4);A_('ll',-.9+w*.5,0,-.15);A_('lr',-.7-w*.5,0,.15);A_('sl',.5);A_('sr',.8);A_('bl',-.8);A_('br',-.6);A_('h',.4+w*.2);A_('wl',0,0,-1);A_('wr',0,0,1)}
-function cheer(id,t,ph){const k=(ph*7|0)%3,p=t*6.4+ph,j=Math.max(0,sn(p)),d=Math.max(0,-sn(p));if(STY[id]=='gallop'){O[rA]-=.0;A_('b',-.5*j);A_('ll',-1*j);A_('lr',-.8*j);A_('kll',1.2*j);A_('klr',1.1*j);A_('h',-.3*j+.1,sn(p*.5)*.3);O[rY]+=.16*j;return}
+// each fighter strikes their own pose on touchdown and celebrates their own way
+function landS(id,q){const k=K(q,[0,1],[.3,1],[.75,.35],[1,0]);switch(id){
+case'clank':A_('ar',-1.1*k,0,-.2*k);A_('fr',-.3*k);A_('al',-.9*k,.5*k,0);A_('lr',-.5*k);A_('sr',.9*k);break;
+case'quill':A_('ar',.9*k,0,.5*k);A_('al',-1.2*k,0,-.2*k);A_('ll',-.6*k);break;
+case'tater':case'golem':A_('al',-.7*k,0,.35*k);A_('ar',-.7*k,0,-.35*k);A_('c',.25*k);O[rS]+=.07*k;break;
+case'mole':A_('al',-1.5*k);A_('ar',-1.5*k);A_('c',.3*k);break;
+case'moozle':A_('h',.5*k);A_('b',.15*k);break;
+case'zapcap':A_('al',0,0,-.9*k);A_('ar',0,0,.9*k);A_('h',.25*k);O[rS]+=.1*k;break;
+case'chomp':A_('h',-.6*k);A_('al',-.5*k,0,-.6*k);A_('ar',-.5*k,0,.6*k);break;
+case'gizmo':A_('ar',-1.6*k,0,-.15*k);A_('al',.5*k,0,-.3*k);A_('sr',.5*k);break;
+case'merlynx':A_('ar',-2.3*k,0,.25*k);A_('al',-.3*k,0,-.9*k);A_('h',-.25*k);break;
+case'patch':A_('al',-.4*k,0,-.9*k);A_('ar',-.4*k,0,.9*k);A_('h',-.3*k)}}
+function party(id,t,ph){const p=t*5.6+ph,s=sn(p),c=cs(p),j=ab(sn(p*.5)),q=((t*.9+ph)%3)/3;switch(id){
+case'clank':{const u=K(q,[0,0],[.12,1,'o'],[.5,1],[.6,0],[1,0]);A_('ar',-.3-2.6*u,0,.2);A_('fr',-.4+.3*u);A_('al',-.5,.3,-.15);A_('fl',-.7);A_('c',-.18*u,s*.12);A_('h',-.2*u);O[rY]+=u*ab(s)*.16;A_('ll',-.15*ab(c));A_('lr',-.15*ab(s));return 1}
+case'quill':{const u=K(q,[0,0],[.2,1],[.45,1],[.5,.2,'i'],[1,0]);A_('al',-1.5-1*u,0,-.2);A_('ar',-1.4*u,0,.3);A_('fr',-1.8*u);A_('c',-.3*u,s*.1);O[rY]+=ab(s)*.14*(1-u);A_('ll',s*.3*(1-u));A_('lr',-s*.3*(1-u));return 1}
+case'tater':{A_('al',-1.2+s*.5,0,-1);A_('fl',-1.7);A_('ar',-1.2-s*.5,0,1);A_('fr',-1.7);O[rC]+=s*.16;O[rX]+=s*.1;O[rY]+=ab(c)*.16;A_('ll',-Math.max(0,s)*.5);A_('lr',-Math.max(0,-s)*.5);O[rS]+=ab(s)*.06;return 1}
+case'golem':{const b=Math.max(0,s),b2=Math.max(0,-s);A_('al',-1.1*b-.2,0,.7*b-.3);A_('fl',-1.5*b-.3);A_('ar',-1.1*b2-.2,0,-.7*b2+.3);A_('fr',-1.5*b2-.3);A_('c',-.2,s*.15);A_('h',-.3);O[rY]+=.04*ab(s);return 1}
+case'mole':{A_('al',-2.4+s*.25,0,-.35);A_('ar',-2.4-s*.25,0,.35);A_('c',-.1,s*.35);O[rY]+=ab(s)*.2;A_('sl',ab(c)*.5);A_('sr',ab(c)*.5);return 1}
+case'zapcap':{O[rY]+=ab(s)*.55;O[rS]+=(ab(s)<.25?.16:-.07);A_('h',0,0,c*.3);A_('al',0,0,-1.2-ab(s));A_('ar',0,0,1.2+ab(s));return 1}
+case'ember':{hover(t,ph,0);const u=K(q,[0,0],[.15,1],[.5,1],[.6,0],[1,0]);A_('h',-.75*u);A_('c',-.35*u,s*.12);A_('al',-.3,0,-1*u);A_('ar',-.3,0,1*u);O[rY]+=ab(s)*.25;A_('t',0,s*.5);return 1}
+case'gizmo':{const z=Math.round(s*1.5)/1.5,w=Math.round(c*1.5)/1.5;A_('al',-1.5,0,-.2+z*.5);A_('fl',-1.5*(z>0?1:0));A_('ar',-1.5,0,.2+w*.5);A_('fr',-1.5*(w>0?1:0));A_('c',0,z*.35);A_('h',0,-w*.5);O[rX]+=z*.08;A_('ll',-.3*(w>0?1:0));A_('lr',-.3*(w<0?1:0));return 1}
+case'merlynx':{A_('ar',-2.4,s*.5,.35+c*.4);A_('fr',-.3);A_('al',-1+c*.4,0,-.9);A_('c',-.1,s*.3);A_('h',-.15,-s*.25,c*.12);O[rY]+=ab(s)*.14;A_('t',0,s*.7);return 1}
+case'chomp':{const u=ab(sn(p*1.3));A_('h',-.55*u+.15);A_('al',-1.2,0,.5*u-.5);A_('fl',-.6);A_('ar',-1.2,0,.5-.5*u);A_('fr',-.6);O[rC]+=s*.14;O[rY]+=j*.22;A_('t',0,c*.8);return 1}
+case'frosty':{O[rC]+=s*.28;O[rX]+=s*.14;A_('al',0,0,-1.3-.5*c);A_('ar',-.6,0,.9+.5*c);A_('h',0,s*.3,-s*.25);O[rY]+=ab(c)*.14;A_('ll',-.3*Math.max(0,s));A_('lr',-.3*Math.max(0,-s));return 1}
+case'boomhen':{A_('wl',0,0,-1+sn(t*26)*.7);A_('wr',0,0,1-sn(t*26)*.7);A_('h',-.1+.45*Math.max(0,sn(p*1.5)),s*.3);O[rY]+=ab(s)*.5;O[rC]+=c*.12;A_('ll',ab(s)*.5);A_('lr',ab(s)*.4);return 1}
+case'patch':{A_('ar',-2.7,0,.3+s*.45);A_('al',-2.7,0,-.3+s*.45);O[rC]+=s*.13;O[rY]+=ab(c)*.18;A_('h',-.1,0,-s*.2);A_('ll',s*.3);A_('lr',-s*.3);return 1}}return 0}
+function cheer(id,t,ph){if(party(id,t,ph))return;const k=(ph*7|0)%3,p=t*6.4+ph,j=Math.max(0,sn(p)),d=Math.max(0,-sn(p));if(STY[id]=='gallop'){O[rA]-=.0;A_('b',-.5*j);A_('ll',-1*j);A_('lr',-.8*j);A_('kll',1.2*j);A_('klr',1.1*j);A_('h',-.3*j+.1,sn(p*.5)*.3);O[rY]+=.16*j;return}
  if(STY[id]=='fly')hover(t,ph,0);O[rY]+=j*.42-d*.09;A_('ll',-.7*d+.35*j);A_('lr',-.7*d-.25*j);A_('sl',1.1*d+.7*j);A_('sr',1.1*d+.5*j);A_('c',.25*d-.18*j);
  if(k==0){A_('ar',-2.9*j-.9*d,0,.25);A_('fr',-.3-1.1*d);A_('al',-2.9*j-.9*d,0,-.25);A_('fl',-.3-1.1*d);A_('h',-.25*j)}else if(k==1){const s=sn(p*.5);A_('ar',-2.5-(s>0?.4:-.2),0,.3);A_('fr',s>0?-.1:-1.2);A_('al',-.5,0,-.7);A_('fl',-1.3);A_('b',0,s*.35,s*.1);A_('c',0,s*.3);A_('h',0,-s*.3,s*.15)}else{const s=sn(p);A_('al',-1.3+s*.5,0,-.9);A_('ar',-1.3-s*.5,0,.9);A_('fl',-1.2-s*.6);A_('fr',-1.2+s*.6);A_('b',0,s*.3,cs(p)*.12);A_('c',0,-s*.35);O[rB]+=Math.floor(p/25)%2?0:0}
  A_('wl',0,0,-.9+sn(t*20)*.6);A_('wr',0,0,.9-sn(t*20)*.6);A_('t',0,sn(p)*.5)}
