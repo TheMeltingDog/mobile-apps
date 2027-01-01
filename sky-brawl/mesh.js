@@ -16,8 +16,9 @@ gl_FragColor=vec4(mix(cc,uFc,uFl),uA);`)};m.customProgramCacheKey=()=>'look3';re
 const bodyMat=(tx,sk)=>look(new THREE.MeshPhongMaterial({map:TEX[tx],shininess:/coin|trophy|medal|gun|bolt|pack/.test(tx)?46:16,specular:/island|tree|rock|tuft/.test(tx)?0x020202:/coin|trophy|medal|gun|bolt|pack/.test(tx)?0x5a5448:0x17171c,skinning:!!sk}));
 function prop(n,tm=0){const m=new THREE.Mesh(SCULPT[n].g,bodyMat(n+'_'+tm));m.castShadow=m.receiveShadow=true;return m}
 const lidG=new THREE.SphereGeometry(1,14,10);
-function unitMesh(id,tm){const s=SCULPT[id],root=new THREE.Group(),p={},abs=Object.fromEntries(s.bn),bs=s.bn.map(([n])=>{const b=new THREE.Bone();b.name=n;p[n]=b;return b});
+let skinOf=()=>null;
+function unitMesh(id,tm,sk_){let skn=sk_===undefined&&tm==0?skinOf(id):sk_||null;if(skn&&!TEX['s_'+skn+'_0'])skn=null;const s=SCULPT[id],root=new THREE.Group(),p={},abs=Object.fromEntries(s.bn),bs=s.bn.map(([n])=>{const b=new THREE.Bone();b.name=n;p[n]=b;return b});
  for(const[n,c]of s.bn){const pr=s.par[n],q=pr?abs[pr]:[0,0,0];p[n].position.set(c[0]-q[0],c[1]-q[1],c[2]-q[2]);p[n].userData.y=p[n].position.y;(pr?p[pr]:root).add(p[n])}
- const m=new THREE.SkinnedMesh(s.g,bodyMat(id+'_'+tm,1));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;root.add(m);root.updateMatrixWorld(true);const sk=new THREE.Skeleton(bs);m.bind(sk);
+ const m=new THREE.SkinnedMesh(s.g,bodyMat(skn?'s_'+skn+'_0':id+'_'+tm,1));m.castShadow=m.receiveShadow=true;m.frustumCulled=false;root.add(m);root.updateMatrixWorld(true);const sk=new THREE.Skeleton(bs);m.bind(sk);
  const lids=s.eyes.map(([b,x,y,z,r,ry,c])=>{const bn=b=='b'?'c':b,e=new THREE.Mesh(lidG,look(new THREE.MeshPhongMaterial({color:new THREE.Color(c).convertSRGBToLinear(),shininess:8,specular:0x111111})));e.scale.set(r*1.07,r*1.2,r*.74);e.position.set(x-abs[bn][0],y-abs[bn][1],z-abs[bn][2]);e.rotation.y=ry*Math.PI/180;e.visible=false;p[bn].add(e);return e});
- root.userData={p,m,mat:m.material,sk,lids,id};return root}
+ root.userData={p,m,mat:m.material,sk,lids,id,skn};if(skn)wear(root,id,skn);return root}

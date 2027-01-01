@@ -6,7 +6,7 @@ const sn=Math.sin,cs=Math.cos,ab=Math.abs,sm=t=>{t=t<0?0:t>1?1:t;return t*t*(3-2
 const EZ={s:sm,i:t=>t*t*t,o:t=>1-(1-t)**3,b:t=>{const c=1.9;return 1+(c+1)*(t-1)**3+c*(t-1)**2},l:t=>t};
 // keyframes: [time,value,ease into it]
 const K=(t,...k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i];return a[1]+(b[1]-a[1])*EZ[b[2]||'s']((t-a[0])/(b[0]-a[0]))}return k[k.length-1][1]};
-const STY={clank:'march',quill:'sneak',tater:'stomp',buzz:'fly',boomhen:'waddle',frosty:'waddle',mole:'scurry',patch:'march',moozle:'gallop',zapcap:'bounce',ember:'fly',golem:'stomp'};
+const STY={clank:'march',quill:'sneak',tater:'stomp',buzz:'fly',boomhen:'waddle',frosty:'waddle',mole:'scurry',patch:'march',moozle:'gallop',zapcap:'bounce',ember:'fly',golem:'stomp',chomp:'march'};
 const RATE={march:1,sneak:1.05,stomp:.62,waddle:1.15,scurry:1.35,gallop:1.1,bounce:1.1,fly:1};
 function rest(id){ // relaxed arms and personality
  if(id=='clank'){A_('ar',-.25,0,.06);A_('fr',-.35);A_('fl',-.2);A_('al',-.1,.1,0)}
@@ -42,6 +42,7 @@ function attack(id,q,alt){ // q 0..1, contact at .45
  case'patch':A_('b',0,W(.3,-.3));A_('c',W(-.3,.35),W(.4,-.4));A_('ar',W(-2.8,-1,-.7),0,W(.3,-.1));A_('fr',W(-.9,-.1));A_('al',W(.3,-.5),0,W(-.5,-.3));A_('h',W(-.1,-.1),0,W(.15,-.15));O[rY]+=W(.12,0);O[rZ]+=W(-.08,.2);break;
  case'frosty':A_('b',0,W(.3,-.25));A_('c',W(-.25,.22),W(.35,-.35));A_('ar',W(-2.2,-1.25,-1.1),0,W(.5,0));A_('al',W(-.3,.6),0,W(-.8,-1.1));A_('h',W(-.25,.05));O[rY]+=W(.1,-.02);O[rZ]+=W(-.1,.16);break;
  case'zapcap':{const r=sn(q*70)*.05*K(q,[.1,0],[.4,1],[.6,0]);A_('b',W(.25,-.15));A_('c',W(.25,-.2)+r);A_('al',W(-.4,-2.6,-2.2),0,W(-.2,-.7));A_('ar',W(-.4,-2.6,-2.2),0,W(.2,.7));A_('fl',W(-1.4,-.2));A_('fr',W(-1.4,-.2));A_('h',W(.3,-.25)+r,r);O[rY]+=W(-.12,.26,.1);A_('ll',W(-.4,.2));A_('lr',W(-.4,-.2));A_('sl',W(.8,.2));A_('sr',W(.8,.2));break}
+ case'chomp':A_('b',W(-.15,.3));A_('c',W(-.35,.45));A_('h',W(-.75,.35,.1),0,W(.15,-.15));A_('al',W(-.5,-1.2),0,W(-.7,-.1));A_('ar',W(-.5,-1.2),0,W(.7,.1));A_('ll',W(.25,-.7));A_('lr',W(-.2,.5));A_('sl',W(.3,.4));A_('t',W(.4,-.3));O[rY]+=W(.16,.04);O[rZ]+=W(-.25,.5,.3);break;
  case'ember':A_('b',W(-.35,.3));A_('c',W(-.35,.3));A_('h',W(-.55,.45,.35)+(q>.42&&q<.7?sn(q*90)*.05:0));A_('al',W(.6,-.9));A_('ar',W(.6,-.9));A_('ll',W(.2,-.5));A_('lr',W(.2,-.5));A_('t',W(.4,-.4));O[rZ]+=W(-.3,.2,0);break;
  case'buzz':A_('b',W(.45,-1.25,-.9));A_('h',W(-.3,.8,.5));O[rZ]+=W(-.35,.75,.3);O[rY]+=W(.25,-.1,0);break;
  case'moozle':A_('h',W(.75,-.55,-.3));A_('b',W(.1,-.14));O[rZ]+=W(-.3,.55,.35);O[rY]+=W(-.03,.12);A_('ll',W(.3,-.8));A_('lr',W(.35,-.7));A_('kll',W(.2,.8));A_('klr',W(.2,.8));A_('bl',W(-.25,.35));A_('br',W(-.25,.35));break;
